@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>მარიამისა და გიორგის ზღაპრული ქორწილი</title>
+    <!-- ფონტები ზღაპრული და არისტოკრატიული სტილისთვის -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Fira+Sans+Georgian:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-light: #e5c185;
+            --gold-dark: #b89352;
+            --royal-white: rgba(255, 255, 255, 0.95);
+            --text-main: #2d2824;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Fira Sans Georgian', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-color: #1a1613;
+        }
+
+        /* ==========================================
+           ზღაპრული შესავალი ეკრანი თეთრი ვარდებით
+           ========================================== */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* ჯადოსნური მბზინავი ფონი */
+            background: radial-gradient(circle at center, #ffffff 0%, #fdfbf7 70%, #f5eee0 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s ease, transform 1.5s ease;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .splash-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--gold-dark);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUpText 2s ease forwards 0.5s;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(184, 147, 82, 0.15);
+            z-index: 2;
+        }
+
+        .splash-subtitle {
+            font-family: 'Cinzel Decorative', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 5px;
+            color: #8c8275;
+            margin-top: 15px;
+            opacity: 0;
+            animation: fadeInSimple 1.5s ease forwards 1.2s;
+            z-index: 2;
+        }
+
+        /* თეთრი ვარდების სტილი */
+        .rose {
+            position: absolute;
+            color: #ffffff;
+            /* ნაზი ჩრდილი, რომ ვარდები თეთრ ფონზე კარგად გამოჩნდეს */
+            filter: drop-shadow(0px 4px 8px rgba(184, 147, 82, 0.25)) drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.1));
+            pointer-events: none;
+            animation: fallAndSpin linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeUpText {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInSimple {
+            to { opacity: 0.9; }
+        }
+
+        /* ვარდების ვარდნისა და ტრიალის ანიმაცია */
+        @keyframes fallAndSpin {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.95;
+            }
+            90% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(50px) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================
+           მთავარი საიტის კონტენტი
+           ========================================== */
+        
+        /* უკანა ფონის ეფექტი (Parallax) */
+        .parallax-bg {
+            background-image: linear-gradient(to bottom, rgba(26, 22, 19, 0.4), rgba(253, 251, 247, 0.7)), url('dd3470f83ef9921ad5d0f3b1afc8dcdf.jpg.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* თეთრი სვეტების ეფექტი გვერდებზე */
+        .palace-column {
+            position: fixed;
+            top: 0;
+            width: 140px;
+            height: 100vh;
+            background-image: url('194c60198c1ba378be9e11a95dcb476a.jpg.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.65;
+            z-index: 10;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+        }
+        .column-left { left: 0; border-right: 3px solid var(--gold-light); }
+        .column-right { right: 0; border-left: 3px solid var(--gold-light); }
+
+        /* ძირითადი კონტეინერი */
+        .main-wrapper {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* ზღაპრული ბარათი */
+        .magic-card {
+            background: var(--royal-white);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.35), inset 0 0 20px rgba(184, 147, 82, 0.2);
+            border: 3px solid var(--gold-light);
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+
+        .magic-card::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px dashed var(--gold-dark);
+            border-radius: 22px;
+            pointer-events: none;
+        }
+
+        /* წყვილის მთავარი ფოტო ჩარჩოში */
+        .couple-frame {
+            width: 260px;
+            height: 360px;
+            margin: 0 auto 30px auto;
+            border-radius: 130px 130px 20px 20px;
+            overflow: hidden;
+            border: 4px solid var(--gold-light);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .couple-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            animation: gentleScale 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes gentleScale {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #725624;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.9);
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel Decorative', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: var(--gold-dark);
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .royal-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px auto;
+        }
+        .royal-divider::before, .royal-divider::after {
+            content: '';
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+        }
+        .royal-divider span {
+            margin: 0 15px;
+            color: var(--gold-dark);
+            font-size: 1.2rem;
+        }
+
+        .enchanted-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: #3d352e;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        /* ინფორმაციის ბლოკები */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .palace-column { width: 50px; opacity: 0.3; }
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(184, 147, 82, 0.35);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+        }
+
+        .info-box h3 {
+            font-family: 'Cinzel Decorative', sans-serif;
+            color: #725624;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        /* RSVP ფორმა */
+        .rsvp-form-container {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px dashed rgba(184, 147, 82, 0.4);
+        }
+
+        .rsvp-form-container h2 {
+            font-family: 'Cinzel Decorative', sans-serif;
+            color: #2d2824;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            max-width: 400px;
+            padding: 14px;
+            border: 1px solid #bba68d;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: var(--gold-dark);
+            box-shadow: 0 0 8px rgba(184, 147, 82, 0.3);
+        }
+
+        .attendance-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .opt-btn {
+            display: none;
+        }
+
+        .opt-label {
+            padding: 12px 25px;
+            background: white;
+            border: 1px solid #bba68d;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .opt-btn:checked + .opt-label {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+            color: white;
+            border-color: var(--gold-dark);
+            box-shadow: 0 5px 15px rgba(184, 147, 82, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .royal-btn {
+            background: linear-gradient(135deg, #725624, #91723b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(114, 86, 36, 0.3);
+            transition: all 0.3s;
+        }
+
+        .royal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(114, 86, 36, 0.4);
+        }
+
+        #feedback {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+            animation: scaleUp 0.4s ease forwards;
+        }
+
+        /* მბზინავი ნაწილაკების ფონი */
+        #magic-particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(229,193,133,1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatSparkle 6s infinite linear;
+        }
+
+        @keyframes floatSparkle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+       ზღაპრული შესავალი ეკრანი თეთრი ვარდებით
+       ========================================== -->
+    <div id="splash-screen">
+        <div class="splash-title">Mariam & Giorgi</div>
+        <div class="splash-subtitle">მოგესალმებით ჩვენს ზღაპარში...</div>
+    </div>
+
+    <!-- მთავარი საიტის კონტენტი -->
+    <div class="parallax-bg">
+        <div class="palace-column column-left"></div>
+        <div class="palace-column column-right"></div>
+
+        <div class="main-wrapper">
+            <div class="magic-card">
+                <div id="magic-particles"></div>
+
+                <!-- წყვილის ილუსტრაცია -->
+                <div class="couple-frame">
+                    <img src="5217ecab09fbb04b7d665eccf02fd3b1.jpg.jpg" alt="მარიამი & გიორგი">
+                </div>
+
+                <h1>Mariam & Giorgi</h1>
+                <div class="subtitle">საქორწინო მოწვევა</div>
+                
+                <div class="royal-divider">
+                    <span>✨</span>
+                </div>
+
+                <p class="enchanted-text">
+                    „სიყვარული არის ზღაპარი, რომელსაც ორი გული ერთად წერს... 
+                    ჩვენი ზღაპრის ყველაზე ამაღელვებელ და საზეიმო ეპიზოდს გვინდა, რომ ჩვენთვის უძვირფასეს ადამიანებთან ერთად ჩავუყაროთ საფუძველი. 
+                    გეპატიჟებით ჩვენს ქორწილში.“
+                </p>
+
+                <!-- დეტალები -->
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h3>დრო და თარიღი</h3>
+                        <div class="royal-divider" style="margin: 10px 0;"></div>
+                        <p style="font-size: 1.2rem; font-weight: 600; color: #725624;">19 სექტემბერი, 2026</p>
+                        <p style="font-size: 0.95rem; margin-top: 5px;">ჯვრისწერა: 15:00 სთ</p>
+                        <p style="font-size: 0.95rem;">წვეულება: 18:00 სთ</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>სად</h3>
+                        <div class="royal-divider" style="margin: 10px 0;"></div>
+                        <p style="font-size: 1.2rem; font-weight: 600; color: #725624;">ჰილტოპ ვერანდა</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px; color: #444;">ვარსკვლავებით მოჭედილი ცის ქვეშ, ულამაზეს სამყაროში.</p>
+                    </div>
+                </div>
+
+                <!-- RSVP ფორმა -->
+                <div class="rsvp-form-container">
+                    <h2>დაგვიდასტურეთ დასწრება</h2>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">გთხოვთ, თქვენი პასუხი გამოგვიგზავნოთ 5 სექტემბრამდე</p>
+                    
+                    <form onsubmit="handleRSVP(event)">
+                        <input type="text" id="nameInput" class="input-field" required placeholder="თქვენი სახელი და გვარი">
+
+                        <div class="attendance-options">
+                            <input type="radio" id="yes" name="attend" value="yes" checked class="opt-btn">
+                            <label for="yes" class="opt-label">მოვდივარ ✨</label>
+
+                            <input type="radio" id="no" name="attend" value="no" class="opt-btn">
+                            <label for="no" class="opt-label">ვერ ვახერხებ 🤍</label>
+                        </div>
+
+                        <button type="submit" class="royal-btn">დასტური</button>
+                    </form>
+
+                    <div id="feedback"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. ნამდვილი თეთრი ვარდების გენერატორი
+        const splash = document.getElementById('splash-screen');
+        
+        function createRose() {
+            if (!splash) return;
+            const rose = document.createElement('div');
+            rose.classList.add('rose');
+            
+            // ვიყენებთ SVG-ს ნამდვილი და დახვეწილი თეთრი ვარდის გამოსასახად
+            rose.innerHTML = `
+                <svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12,2A10,10,0,0,0,3.13,7.47a3.52,3.52,0,0,0,1.4,3.12,3.8,3.8,0,0,0-.47,2.16,3.47,3.47,0,0,0,2.18,3.22,4.42,4.42,0,0,0-.07,1A4.5,4.5,0,0,0,10.66,21a4.67,4.67,0,0,0,2.68-.86,4.47,4.47,0,0,0,4.24-.76,3.5,3.5,0,0,0,2.77-3.11,3.44,3.44,0,0,0,.68-2.67,3.52,3.52,0,0,0-.73-2.61A10,10,0,0,0,12,2Zm1.6,4.7a1.86,1.86,0,0,1,.73,1,2,2,0,0,1-1.39,2.4,2,2,0,0,1-2.43-1.3A2,2,0,0,1,12,6.33,2.06,2.06,0,0,1,13.6,6.7Zm-3,7.67a3.39,3.39,0,0,1-1.92-3,3.44,3.44,0,0,1,1.92-3.05,3.58,3.58,0,0,1,3.47,0A3.41,3.41,0,0,1,16,11.33a3.36,3.36,0,0,1-1.92,3A3.58,3.58,0,0,1,10.61,14.37Z"/>
+                </svg>
+            `;
+            
+            // სხვადასხვა ზომის ვარდები (25px-დან 45px-მდე)
+            const size = Math.random() * 20 + 25; 
+            rose.style.width = size + 'px';
+            rose.style.height = size + 'px';
+            
+            // საწყისი ჰორიზონტალური პოზიცია
+            rose.style.left = Math.random() * 100 + 'vw';
+            
+            // ვარდნის სიჩქარე (სხვადასხვა დროზე რომ ჩამოცვივდნენ)
+            rose.style.animationDuration = Math.random() * 3 + 3 + 's';
+            
+            splash.appendChild(rose);
+            
+            setTimeout(() => {
+                rose.remove();
+            }, 6000);
+        }
+
+        // ვარდების ინტენსიური ცვენა ყოველ 140 მილიწამში
+        const roseInterval = setInterval(createRose, 140);
+
+        // 4 წამის შემდეგ საიტი საზეიმოდ იხსნება
+        setTimeout(() => {
+            clearInterval(roseInterval);
+            splash.style.opacity = '0';
+            splash.style.transform = 'scale(1.02)';
+            
+            setTimeout(() => {
+                splash.remove();
+            }, 1500);
+        }, 4200);
+
+        // 2. ოქროსფერი ნაწილაკები მთავარ ბარათში
+        const container = document.getElementById('magic-particles');
+        for (let i = 0; i < 20; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.width = sparkle.style.height = Math.random() * 6 + 4 + 'px';
+            sparkle.style.animationDelay = Math.random() * 5 + 's';
+            sparkle.style.animationDuration = Math.random() * 4 + 4 + 's';
+            container.appendChild(sparkle);
+        }
+
+        // 3. RSVP
+        function handleRSVP(e) {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value;
+            const isComing = document.getElementById('yes').checked;
+            const feedback = document.getElementById('feedback');
+
+            feedback.style.display = 'block';
+
+            if (isComing) {
+                feedback.style.backgroundColor = 'rgba(238, 247, 238, 0.95)';
+                feedback.style.color = '#2e6b2e';
+                feedback.style.border = '1px solid #c3e6c3';
+                feedback.innerHTML = `✨ საოცარია, ${name}! ჩვენი დღესასწაული შენთან ერთად კიდევ უფრო დამშვენდება ჰილტოპ ვერანდაზე!`;
+            } else {
+                feedback.style.backgroundColor = 'rgba(253, 242, 242, 0.95)';
+                feedback.style.color = '#9b2c2c';
+                feedback.style.border = '1px solid #f5c6c6';
+                feedback.innerHTML = `🤍 გმადლობთ შეტყობინებისთვის, ${name}. ძალიან დაგვაკლდები ამ ჯადოსნურ საღამოს!`;
+            }
+
+            document.getElementById('nameInput').value = '';
+        }
+    </script>
+</body>
+</html>
